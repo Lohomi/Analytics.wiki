@@ -55,3 +55,70 @@ So here we see a well fitting curve, now robust predictions can be made from thi
 | ----- |:--------:|----:|
 |Linear Regression Model | 0.505 | 26695878787.878784 |
 |Polynomial Linear Regression | 0.980 | 1515662004.662002 |
+
+## Decision Tree Regression Model
+Decision Trees are divided into Classification and Regression Trees. Regression trees are needed when the response variable is numeric or continuous. Classification trees, as the name implies are used to separate the dataset into classes belonging to the response variable. Let's try to explains a Decision Tree Regression Model practice with Python.
+
+![](https://miro.medium.com/max/1154/1*F9aqnTqAtKlW7qTSV1mDZA.png)
+
+Decision Tree Regression:
+
+![](https://miro.medium.com/max/1400/1*avwrArcpwud-MBTgf6n-qw.png)
+
+![](https://miro.medium.com/max/1400/1*XZ220vTa7rN8ccJZZNe09w.png)
+
+#### So how do these splits are done?
+Every split in a Decision Tree Regression Model tries to reduce the **Mathematic Enttropy** of the data.
+ - **Mathematical definition of entropy**
+Let us imagine we have a set of _N_ items. These items fall into two categories, _n_ have Label 1 and _m=N-n_ have Label 2. As we have seen, to get our data a bit more ordered, we want to group them by labels. We introduce the ratio
+
+![](http://chart.apis.google.com/chart?cht=tx&chl=p%3D%5Cfrac%7Bn%7D%7BN%7D%2C%20%5Cqquad%7B%5Crm%20and%7D%5Cqquad%20q%3D%5Cfrac%7Bm%7D%7BN%7D%3D1-p.)
+
+The entropy of our set is given by the following equation:
+
+![](http://chart.apis.google.com/chart?cht=tx&chl=E%20%3D%20-p%20%5C%20%5Clog_2%20(p)%20-q%20%5C%20%5Clog_2%20(q).)
+
+A set is tidy if it contains only items with the same label, and messy if it is a mix of items with different labels. Now have a look at the Entropy function, below. When there is no item with label 1 in the set (p=0) or if the set is full of items with Label 1 (p=1), the entropy is zero. If you have half with Label 1, half with Label 2 (p=1/2), the entropy is maximal (equals to 1 since it is the log base 2).
+
+![](https://bricaud.github.io/personal-blog/images/entropy/entropyfunction2.png)
+
+In addition to these properties, the function is symmetric with respect to p=0.5: among the two categories to classify, there not one which is messier than the other.
+
+This function quantifies the messiness of the data.
+
+### Let's Visualize of Decision Tree Regression Model
+
+When we fit the model using our normal visualization code:
+
+```python
+plt.scatter(x, y, color = 'red')
+plt.plot(x, y_pred, color = 'blue')
+plt.title("Truth or Bluff(Decision Tree)")
+plt.xlabel("Level")
+plt.ylabel("Salary")
+plt.show()
+```
+So our Model looks like this:
+
+![Oops!](https://github.com/Lohomi/Analytics/blob/master/Decision%20Tree%20Normal%20Visualization.png)
+
+**Whoa! Whoa!** is is a big RED FLAG for me, remember how we learned that the Decision Tree model gives a constant prediction in an interval? Well, it clearly is not the case here, The Decision Tree Regression is both non-linear and non-continuous model so the graph above seems problematic. Let us have a look at the higher resolution code for the visualization:
+
+```python
+x_grid = np.arange(min(x),max(x),0.01)
+x_grid = x_grid.reshape(len(x_grid),1)
+plt.scatter(x,y,color = 'red')
+plt.plot(x_grid,regressor.predict(x_grid),color = 'blue')
+plt.title("Truth or Bluff(Decision Tree)")
+plt.xlabel("Level")
+plt.ylabel("Salary")
+plt.show()
+```
+
+Now we see this:
+
+![](https://github.com/Lohomi/Analytics/blob/master/Decision%20Tree%20High%20Level%20Visualization.png)
+
+And Yes! this is exactly what we were hoping to see, now we can make accurate predictions and our machine learning model is ready!
+
+## Random Forest Regression 
