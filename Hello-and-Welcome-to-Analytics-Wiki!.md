@@ -68,7 +68,7 @@ Decision Tree Regression:
 ![](https://miro.medium.com/max/1400/1*XZ220vTa7rN8ccJZZNe09w.png)
 
 #### So how do these splits are done?
-Every split in a Decision Tree Regression Model tries to reduce the **Mathematic Enttropy** of the data.
+Every split in a Decision Tree Regression Model tries to reduce the **Mathematic Entropy** of the data.
  - **Mathematical definition of entropy**
 Let us imagine we have a set of _N_ items. These items fall into two categories, _n_ have Label 1 and _m=N-n_ have Label 2. As we have seen, to get our data a bit more ordered, we want to group them by labels. We introduce the ratio
 
