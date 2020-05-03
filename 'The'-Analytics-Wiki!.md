@@ -69,14 +69,14 @@ Decision Tree Regression:
 
 #### So how do these splits are done?
 Every split in a Decision Tree Regression Model tries to reduce the **Mathematic Entropy** of the data.
- - **Mathematical definition of entropy**
+**Mathematical definition of entropy**
 Let us imagine we have a set of _N_ items. These items fall into two categories, _n_ have Label 1 and _m=N-n_ have Label 2. As we have seen, to get our data a bit more ordered, we want to group them by labels. We introduce the ratio
 
-![](http://chart.apis.google.com/chart?cht=tx&chl=p%3D%5Cfrac%7Bn%7D%7BN%7D%2C%20%5Cqquad%7B%5Crm%20and%7D%5Cqquad%20q%3D%5Cfrac%7Bm%7D%7BN%7D%3D1-p.)
+  ![](http://chart.apis.google.com/chart?cht=tx&chl=p%3D%5Cfrac%7Bn%7D%7BN%7D%2C%20%5Cqquad%7B%5Crm%20and%7D%5Cqquad%20q%3D%5Cfrac%7Bm%7D%7BN%7D%3D1-p.)
 
 The entropy of our set is given by the following equation:
 
-![](http://chart.apis.google.com/chart?cht=tx&chl=E%20%3D%20-p%20%5C%20%5Clog_2%20(p)%20-q%20%5C%20%5Clog_2%20(q).)
+  ![](http://chart.apis.google.com/chart?cht=tx&chl=E%20%3D%20-p%20%5C%20%5Clog_2%20(p)%20-q%20%5C%20%5Clog_2%20(q).)
 
 A set is tidy if it contains only items with the same label, and messy if it is a mix of items with different labels. Now have a look at the Entropy function, below. When there is no item with label 1 in the set (p=0) or if the set is full of items with Label 1 (p=1), the entropy is zero. If you have half with Label 1, half with Label 2 (p=1/2), the entropy is maximal (equals to 1 since it is the log base 2).
 
